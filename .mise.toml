@@ -1,0 +1,4 @@
+[tools]
+# zsh for the zsh checks in prek.toml. GitHub's Ubuntu runners have no zsh.
+# This is a static build from romkatv/zsh-bin, used on Linux x86_64 only.
+"github:romkatv/zsh-bin" = { version = "6.1.1", asset_pattern = "zsh-*-linux-x86_64.tar.gz", os = ["linux"] }
