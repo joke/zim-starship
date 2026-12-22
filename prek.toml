@@ -28,3 +28,19 @@ rev = "v4.5.0"
 hooks = [
   { id = "conventional-pre-commit", stages = ["commit-msg"] }
 ]
+
+# Every zsh file must parse as zsh. zsh -n checks one file per call, so the loop passes each file.
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "zsh-syntax", name = "zsh -n", language = "system", entry = 'sh -c "for f in \"$@\"; do zsh -n \"$f\" || exit 1; done" sh', files = '(\.zsh$|^functions/)', types = ["text"] }
+]
+
+# Check only: shfmt reformats nothing here. zsh mode with two-space indentation, which the zim modules use.
+# shfmt cannot parse functions/kubectl-alias-lookup (zsh arithmetic), so that file is excluded; zsh -n still checks it.
+[[repos]]
+repo = "https://github.com/scop/pre-commit-shfmt"
+rev = "v3.15.0-1"
+hooks = [
+  { id = "shfmt", name = "shfmt -ln=zsh", args = ["-ln=zsh", "-i", "2", "-d"], files = '(\.zsh$|^functions/)', exclude = '^functions/kubectl-alias-lookup$', types = ["text"] }
+]
