@@ -1,0 +1,14 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    # Pin to a release tag as soon as joke/workflows has released zsh-test.yml.
+    uses: joke/workflows/.github/workflows/zsh-test.yml@feat/zsh-test
