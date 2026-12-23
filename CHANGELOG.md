@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.0.0](https://github.com/joke/zim-starship/compare/v1.3.0...v2.0.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* the module now loads only if the tool is on PATH when the shell starts. Setups that rely on asdf with direnv, without asdf shims on PATH, no longer get completions or init scripts.
+
+### Features
+
+* remove the asdf fallback ([1b6e7f6](https://github.com/joke/zim-starship/commit/1b6e7f689ca13ef8557de092e46612209b68a6bf))
+
+
+### Bug Fixes
+
+* regenerate cached files reliably ([c82fe06](https://github.com/joke/zim-starship/commit/c82fe061c75c57a4554a11a5ec4a9a057690219e))
+* skip dotfiles in the zsh hooks ([3a67d79](https://github.com/joke/zim-starship/commit/3a67d79c6f9aece25ac322ed9369984aa3035c95))
+
 ## [1.3.0](https://github.com/joke/zim-starship/compare/v1.2.0...v1.3.0) (2023-03-12)
 
 
