@@ -1,7 +1,6 @@
-((${+commands[starship]} || ${+commands[asdf]} && ${+functions[_direnv_hook]})) && () {
+((${+commands[starship]})) && () {
 
-  local command=${commands[starship]:-"$(${commands[asdf]} which starship 2>/dev/null)"}
-  [[ -z $command ]] && return 1
+  local command=${commands[starship]}
 
   # generating init file
   local initfile=$1/starship-init.zsh
