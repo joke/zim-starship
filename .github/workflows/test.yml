@@ -10,5 +10,4 @@ permissions:
 
 jobs:
   smoke:
-    # Pin to a release tag as soon as joke/workflows has released zsh-test.yml.
-    uses: joke/workflows/.github/workflows/zsh-test.yml@feat/zsh-test
+    uses: joke/workflows/.github/workflows/zsh-test.yml@v1.3.0
